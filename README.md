@@ -62,7 +62,7 @@ Hello world!
 - Replace main.cpp with repl.cpp, rppl.cpp or rlpl.cpp for experimenting with interactive shell
 
 ### Playground
-Try Mod in your browser at [pranavmodx.github.io/modlang](https://pranavmodx.github.io/modlang/). It is the same interpreter compiled to WebAssembly, so programs run on your own machine.
+Try Mod in your browser at [modlang.pranav.dev](https://modlang.pranav.dev/). It is the same interpreter compiled to WebAssembly, so programs run on your own machine.
 
 To run it locally, install [Emscripten](https://emscripten.org/docs/getting_started/downloads.html), then:
 ```bash
