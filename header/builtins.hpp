@@ -180,7 +180,7 @@ Object *Push_Back(std::vector<Object *> &objs)
 
 Object *Pop(std::vector<Object *> &objs)
 {
-	if (objs.size() != 0)
+	if (objs.size() != 1)
 		return new Error("error: argument length (" + std::to_string(objs.size()) + ") not equal to parameter length (1)");
 
 	Object *obj = objs[0];
@@ -247,7 +247,7 @@ Object *Pop(std::vector<Object *> &objs)
 
 Object *Pop_Front(std::vector<Object *> &objs)
 {
-	if (objs.size() != 0)
+	if (objs.size() != 1)
 		return new Error("error: argument length (" + std::to_string(objs.size()) + ") not equal to parameter length (1)");
 
 	Object *obj = objs[0];
@@ -270,7 +270,7 @@ Object *Pop_Front(std::vector<Object *> &objs)
 
 Object *Pop_Back(std::vector<Object *> &objs)
 {
-	if (objs.size() != 0)
+	if (objs.size() != 1)
 		return new Error("error: argument length (" + std::to_string(objs.size()) + ") not equal to parameter length (1)");
 
 	Object *obj = objs[0];
@@ -293,6 +293,9 @@ Object *Pop_Back(std::vector<Object *> &objs)
 
 Object *Insert(std::vector<Object *> &objs)
 {
+	if (objs.empty())
+		return new Error("error: argument length (0) not equal to parameter length (2 for hashset, 3 for hashmap)");
+
 	Object *obj = objs[0];
 	ObjectType type = obj->type();
 
@@ -442,8 +445,8 @@ Object *Find(std::vector<Object *> &objs)
 		auto hmap = ((HashMap *)obj)->pairs;
 
 		if (hmap.find(hashKey) != hmap.end())
-			return new Boolean(true);
-		return new Boolean(false);
+			return __TRUE;
+		return __FALSE;
 	}
 
 	else if (type == HASHSET_OBJ)
@@ -452,8 +455,8 @@ Object *Find(std::vector<Object *> &objs)
 		auto hmap = ((HashSet *)obj)->pairs;
 
 		if (hmap.find(hashKey) != hmap.end())
-			return new Boolean(true);
-		return new Boolean(false);
+			return __TRUE;
+		return __FALSE;
 	}
 
 	return __NULL;

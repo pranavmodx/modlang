@@ -90,7 +90,7 @@ public:
 	std::string value;
 
 	Error(std::string s) : Object(), value(s) {}
-	ObjectType type() { return ERROR_OBJ + " "; }
+	ObjectType type() { return ERROR_OBJ; }
 	std::string inspect() { return value; }
 };
 

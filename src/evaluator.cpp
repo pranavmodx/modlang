@@ -220,13 +220,13 @@ Object *Evaluator::Eval(Node *node, Environment *env)
 
 Object *Evaluator::evalProgram(Program *program, Environment *env)
 {
-	Object *result;
+	Object *result = __NULL;
 
 	for (Statement *stmt : program->statements)
 	{
 		result = Eval(stmt, env);
 
-		if (result->type() == RETURN_VALUE_OBJ || result->type() == ERROR_OBJ)
+		if (result->type() == RETURN_VALUE_OBJ)
 			return ((ReturnValue *)result)->value;
 
 		else if (result->type() == ERROR_OBJ)
@@ -238,7 +238,7 @@ Object *Evaluator::evalProgram(Program *program, Environment *env)
 
 Object *Evaluator::evalBlockStatement(BlockStatement *blockStmt, Environment *env)
 {
-	Object *result;
+	Object *result = __NULL;
 
 	for (Statement *stmt : blockStmt->statements)
 	{
@@ -385,6 +385,9 @@ Object *Evaluator::evalIfExpression(IfExpression *ifExpr, Environment *env)
 {
 	Object *condition = Eval(ifExpr->condition, env);
 
+	if (condition->type() == ERROR_OBJ)
+		return condition;
+
 	if (isTruthy(condition))
 		return Eval(ifExpr->consequence, env);
 
@@ -398,7 +401,8 @@ Object *Evaluator::evalIdentifier(Identifier *ident, Environment *env)
 {
 	Object *obj = env->Get(ident->value);
 
-	if (obj->type() != ERROR_OBJ &&
+	// not a variable, so it may be a builtin
+	if (obj->type() == ERROR_OBJ &&
 		builtin.find(ident->value) != builtin.end())
 		return builtin[ident->value];
 
