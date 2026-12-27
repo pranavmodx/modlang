@@ -1,6 +1,14 @@
 CXX=g++
 CXXFLAGS=-std=c++11
 
+EMXX=em++
+# worker for the page, node for running the same build from the command line
+EMFLAGS=-O2 -fwasm-exceptions -sMODULARIZE -sEXPORT_NAME=createMod -sENVIRONMENT=worker,node \
+	-sEXPORTED_RUNTIME_METHODS=ccall -sINCOMING_MODULE_JS_API=print,printErr \
+	-sALLOW_MEMORY_GROWTH -sMAXIMUM_MEMORY=512MB -sSTACK_SIZE=8MB
+
+.PHONY: all playground clean
+
 # generates all the executables
 all: mod rlpl rppl repl lexer_test parser_test evaluator_test
 
@@ -26,6 +34,13 @@ parser_test: parser_test.o token.o lexer.o ast.o parser.o
 
 evaluator_test: evaluator_test.o token.o lexer.o ast.o parser.o object.o  environment.o evaluator.o
 	$(CXX) $(CXXFLAGS) -o evaluator_test evaluator_test.o token.o lexer.o ast.o parser.o object.o environment.o evaluator.o
+
+
+# browser playground: compiles the interpreter to web/mod.js and web/mod.wasm (needs Emscripten)
+playground: web/mod.js
+
+web/mod.js: makefile web/playground.cpp $(wildcard src/*.cpp) $(wildcard header/*.hpp)
+	$(EMXX) $(CXXFLAGS) $(EMFLAGS) web/playground.cpp src/*.cpp -o web/mod.js
 
 
 # specifies individual obj's file dependencies and recipe (command)
@@ -80,4 +95,4 @@ evaluator_test.o: test/evaluator_test.cpp
 
 # removes all the files created by previous 'make' command
 clean:
-	rm -rf ./*.o ./*.out ./rlpl ./rppl ./repl ./lexer_test ./parser_test ./evaluator_test
+	rm -rf ./*.o ./*.out ./rlpl ./rppl ./repl ./lexer_test ./parser_test ./evaluator_test ./web/mod.js ./web/mod.wasm

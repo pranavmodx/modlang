@@ -40,3 +40,7 @@ mod
 lexer_test
 parser_test
 evaluator_test
+
+# playground build output
+web/mod.js
+web/mod.wasm
