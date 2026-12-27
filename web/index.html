@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mod Playground</title>
+	<meta name="description" content="Write and run Mod programs in your browser.">
+	<link rel="icon" href="logo.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<h1><img src="logo.svg" alt="" width="36" height="36">Mod Playground</h1>
+		<nav>
+			<select id="examples" aria-label="Load an example">
+				<option value="" selected disabled>Examples</option>
+			</select>
+			<button id="share" type="button">Share</button>
+			<a href="https://github.com/pranavmodx/modlang#mod-language">Docs</a>
+		</nav>
+	</header>
+	<main>
+		<section class="pane" aria-label="Program">
+			<div class="bar">
+				<span>Program</span>
+				<span class="actions"><kbd id="shortcut"></kbd><button id="run" type="button">Run</button></span>
+			</div>
+			<div class="editor">
+				<div class="gutter" aria-hidden="true"><pre id="gutter"></pre></div>
+				<div class="code">
+					<pre id="highlight" aria-hidden="true"></pre>
+					<textarea id="source" aria-label="Mod source code" aria-description="Tab inserts a tab. Press Escape, then Tab, to leave the editor."
+						spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+				</div>
+			</div>
+		</section>
+		<section class="pane" aria-label="Output">
+			<div class="bar"><span>Output</span><span id="status" role="status"></span></div>
+			<div id="output" tabindex="0" role="log" aria-label="Program output"><div class="line note">Run the program to see its output here.</div></div>
+		</section>
+	</main>
+	<script src="examples.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>

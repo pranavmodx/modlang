@@ -22,6 +22,7 @@ Mod (or ModLang) is a minimal, toy programming language implemented in C++ and S
 - [Mod Programming Language](#mod-programming-language)
 	- [Status](#status)
 	- [Usage](#usage)
+		- [Playground](#playground)
 	- [Mod Language](#mod-language)
 		- [First Program](#first-program)
 		- [Data Types](#data-types)
@@ -59,6 +60,16 @@ Hello world!
 ```
 
 - Replace main.cpp with repl.cpp, rppl.cpp or rlpl.cpp for experimenting with interactive shell
+
+### Playground
+Try Mod in your browser at [pranavmodx.github.io/modlang](https://pranavmodx.github.io/modlang/). It is the same interpreter compiled to WebAssembly, so programs run on your own machine.
+
+To run it locally, install [Emscripten](https://emscripten.org/docs/getting_started/downloads.html), then:
+```bash
+> make playground
+> python3 -m http.server --directory web
+```
+and open http://localhost:8000.
 
 ## Mod Language
 

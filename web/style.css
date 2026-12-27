@@ -1,0 +1,146 @@
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#ffffff, #17161a);
+	--panel: light-dark(#f6f5f7, #1f1e23);
+	--line: light-dark(#dedce1, #34323a);
+	--text: light-dark(#232127, #e9e7ec);
+	--muted: light-dark(#6b6772, #9d99a6);
+	--flame: #d81b5d;
+	--error: light-dark(#c01820, #ff7d76);
+	--string: light-dark(#a34a00, #f6a75a);
+	--number: light-dark(#1a63a8, #7fb8ee);
+	--keyword: light-dark(#c2144f, #ff7ba6);
+	--type: light-dark(#6a45b0, #b99cf0);
+	--builtin: light-dark(#14706a, #63c7be);
+	--mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg);
+	color: var(--text);
+	font: 15px/1.5 system-ui, sans-serif;
+}
+
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 24px;
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--line);
+}
+
+h1 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	font-size: 18px;
+	font-weight: 650;
+}
+
+h1 img { border-radius: 7px; }
+
+nav { display: flex; align-items: center; gap: 8px; }
+nav a { color: inherit; padding: 5px 8px; text-underline-offset: 3px; }
+
+button, select {
+	font: inherit;
+	color: inherit;
+	height: 34px;
+	padding: 0 12px;
+	background: var(--bg);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--muted); }
+:focus-visible { outline: 2px solid var(--flame); outline-offset: 2px; }
+
+#run {
+	min-width: 72px;
+	background: var(--flame);
+	border-color: var(--flame);
+	color: #fff;
+	font-weight: 600;
+}
+#run:hover { background: #bd1450; }
+#run.stop { background: var(--bg); color: var(--error); border-color: currentColor; }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 3fr 2fr; }
+
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pane + .pane { border-left: 1px solid var(--line); background: var(--panel); }
+
+.bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 50px;
+	padding: 0 16px;
+	border-bottom: 1px solid var(--line);
+	font-weight: 600;
+}
+.actions { display: flex; align-items: center; gap: 12px; }
+kbd, #status { font: inherit; font-weight: 400; font-size: 13px; color: var(--muted); }
+
+.editor { flex: 1; min-height: 0; display: flex; }
+.gutter {
+	overflow: hidden;
+	min-width: 48px;
+	padding: 14px 10px 0 12px;
+	text-align: right;
+	color: var(--muted);
+	user-select: none;
+}
+.code { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+
+/* The textarea lies exactly over the highlighted copy, so both need the same text metrics. */
+.gutter pre, #highlight, #source, #output {
+	margin: 0;
+	font: 14px/1.6 var(--mono);
+	tab-size: 4;
+}
+#highlight, #source { padding: 14px 16px; white-space: pre; letter-spacing: 0; }
+#highlight { position: absolute; top: 0; left: 0; pointer-events: none; }
+#source {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	outline: 0;
+	resize: none;
+	background: transparent;
+	color: transparent;
+	caret-color: var(--text);
+}
+#source::selection { background: color-mix(in srgb, var(--flame) 28%, transparent); }
+
+.tok-string { color: var(--string); }
+.tok-number, .tok-constant { color: var(--number); }
+.tok-keyword { color: var(--keyword); }
+.tok-type { color: var(--type); }
+.tok-builtin { color: var(--builtin); }
+
+#output { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; }
+#output:focus-visible { outline-offset: -2px; }
+.line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.6em; }
+.line.error { color: var(--error); }
+.line.note { color: var(--muted); font-family: system-ui, sans-serif; }
+.line.result::before { content: "= "; color: var(--muted); }
+
+@media (max-width: 760px) {
+	main { grid-template-columns: 1fr; grid-template-rows: 3fr 2fr; }
+	.pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
+	/* iOS zooms the page when a focused field is smaller than 16px. */
+	.gutter pre, #highlight, #source { font-size: 16px; }
+	kbd { display: none; }
+}
